@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лесная поляна</title>
+<script src="https://cdn.jsdelivr.net/gh/aframevr/aframe@cd543c6cbf52c81f14ac0d3a41cb9a883047c7ac/dist/aframe-master.min.js"></script>
+<script src="common.js"></script>
+<style>.bar{position:fixed;z-index:9;top:8px;left:8px;right:8px;padding:8px 12px;border-radius:8px;background:#163a24;color:#fff;font:14px sans-serif}.bar a{color:#ffd166}</style></head><body>
+<div class="bar"><a href="index.html">Меню</a>. <b>Лесная поляна</b>. Нажмите на зверя, и он подпрыгнет.</div>
+<a-scene>
+<a-sky color="#bfe3f0"></a-sky>
+<a-plane rotation="-90 0 0" width="40" height="40" grass></a-plane>
+<a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+<a-entity cursor="rayOrigin: mouse" raycaster="objects: .hit"></a-entity>
+<a-entity laser-controls="hand: right" raycaster="objects: .hit"></a-entity>
+<a-entity position="-5 0 -6"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="-2 0 -9"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="3 0 -8"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="6 0 -5"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="-6 0 -1"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="6 0 1"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity position="0 0 6"><a-cylinder position="0 0.6 0" radius="0.2" height="1.2" color="#6b4a2b"></a-cylinder><a-cone position="0 2 0" radius-bottom="1" height="2" color="#2f6b3a"></a-cone></a-entity><a-entity class="animal" data-name="Лиса" position="-1.8 0 -4" animation__jump="property: object3D.position.y; from: 0; to: 0.8; dur: 350; dir: alternate; loop: 1; startEvents: jump"><a-entity gltf-model="url(models/fox.glb)" fit="size: 1.4; clip: 0" position="0 0 0" ></a-entity><a-sphere class="hit" radius="0.7" position="0 0.4666666666666666 0" material="transparent: true; opacity: 0; depthWrite: false"></a-sphere></a-entity><a-entity class="animal" data-name="Лягушка" position="0 0 -2.8" animation__jump="property: object3D.position.y; from: 0; to: 0.8; dur: 350; dir: alternate; loop: 1; startEvents: jump"><a-entity gltf-model="url(models/frog.glb)" fit="size: 0.6; clip: 0" position="0 0 0" ></a-entity><a-sphere class="hit" radius="0.3" position="0 0.19999999999999998 0" material="transparent: true; opacity: 0; depthWrite: false"></a-sphere></a-entity><a-entity class="animal" data-name="Кролик" position="1.6 0 -3.5" animation__jump="property: object3D.position.y; from: 0; to: 0.8; dur: 350; dir: alternate; loop: 1; startEvents: jump"><a-entity gltf-model="url(models/rabbit.glb)" fit="size: 0.9; clip: 0" position="0 0 0" ></a-entity><a-sphere class="hit" radius="0.45" position="0 0.3 0" material="transparent: true; opacity: 0; depthWrite: false"></a-sphere></a-entity><a-text id="msg" value="" align="center" color="#163a24" position="0 2.2 -3" width="4"></a-text>
+</a-scene>
+<script>const names = {'Лиса': 'Fox!', 'Лягушка': 'Frog!', 'Кролик': 'Rabbit!'};
+document.querySelectorAll('.animal').forEach(a => a.addEventListener('click', () => {
+  a.removeAttribute('animation__jump');
+  a.setAttribute('animation__jump', 'property: object3D.position.y; from: 0; to: 0.8; dur: 350; dir: alternate; loop: 1');
+  document.querySelector('#msg').setAttribute('value', names[a.dataset.name]);
+}));</script></body></html>

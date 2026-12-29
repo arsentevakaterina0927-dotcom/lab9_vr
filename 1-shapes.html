@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фигуры</title>
+<script src="https://cdn.jsdelivr.net/gh/aframevr/aframe@cd543c6cbf52c81f14ac0d3a41cb9a883047c7ac/dist/aframe-master.min.js"></script>
+<script src="common.js"></script>
+<style>.bar{position:fixed;z-index:9;top:8px;left:8px;right:8px;padding:8px 12px;border-radius:8px;background:#163a24;color:#fff;font:14px sans-serif}.bar a{color:#ffd166}</style></head><body>
+<div class="bar"><a href="index.html">Меню</a>. <b>Фигуры</b>. </div>
+<a-scene>
+<a-sky color="#bfe3f0"></a-sky>
+<a-plane rotation="-90 0 0" width="40" height="40" grass></a-plane>
+<a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+<a-entity cursor="rayOrigin: mouse" raycaster="objects: .hit"></a-entity>
+<a-entity laser-controls="hand: right" raycaster="objects: .hit"></a-entity>
+
+<a-box position="-1.5 0.5 -3" rotation="0 45 0" color="#e76f51"></a-box>
+<a-sphere position="0 1.25 -4" radius="0.8" color="#2a9d8f"></a-sphere>
+<a-cylinder position="1.5 0.75 -3" radius="0.4" height="1.5" color="#e9c46a"></a-cylinder>
+<a-cone position="3 0.6 -4" radius-bottom="0.6" height="1.2" color="#264653"></a-cone>
+<a-torus position="-3 1.2 -4" radius="0.6" radius-tubular="0.12" color="#8d5fd3" animation="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing: linear"></a-torus>
+</a-scene>
+<script></script></body></html>

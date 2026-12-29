@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кролик</title><script src="https://cdn.jsdelivr.net/gh/aframevr/aframe@cd543c6cbf52c81f14ac0d3a41cb9a883047c7ac/dist/aframe-master.min.js"></script><script src="common.js"></script>
+<style>.ui{position:fixed;z-index:9;left:8px;right:8px;padding:10px;border-radius:10px;background:#163a24;color:#fff;font:15px sans-serif;text-align:center}.ui a,.ui button{display:inline-block;margin:4px;padding:8px 12px;border:0;border-radius:6px;background:#ffd166;color:#163a24;font:14px sans-serif;text-decoration:none}</style></head><body><div class="ui" style="top:8px"><b>Кролик</b><br>Ведите пальцем, чтобы вращать. Колесо или два пальца меняют размер.</div>
+<div class="ui" style="bottom:28px"><a href="index.html">Меню</a><a href="4-fox.html">Лиса</a><a href="4-frog.html">Лягушка</a><a href="4-rabbit.html">Кролик</a><br><small>Rabbit, Sherkiz, Poly Pizza</small></div>
+<a-scene xr-mode-ui="enabled: true"><a-sky color="#20303a"></a-sky><a-entity light="type: ambient; intensity: 1.2"></a-entity><a-entity light="type: directional; intensity: 1.5" position="1 3 2"></a-entity>
+<a-ring rotation="-90 0 0" radius-inner="1" radius-outer="1.15" position="0 0.31 -3" color="#c9b8a8"></a-ring>
+<a-cylinder position="0 0.15 -3" radius="1.15" height="0.3" color="#4a5a63"></a-cylinder>
+<a-entity position="0 0.32 -3" turn><a-entity gltf-model="url(models/rabbit.glb)" fit="size: 1.5" position="0 0 0"></a-entity></a-entity>
+<a-entity camera position="0 1.3 0"></a-entity></a-scene></body></html>
